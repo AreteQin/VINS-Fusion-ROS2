@@ -438,6 +438,7 @@ int main(int argc, char **argv)
     if(!fsSettings.isOpened())
     {
         std::cerr << "ERROR: Wrong path to settings" << std::endl;
+        return 0;
     }
 
     cameraposevisual.setScale(0.1);

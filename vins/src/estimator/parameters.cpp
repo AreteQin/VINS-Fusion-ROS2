@@ -77,7 +77,7 @@ void readParameters(std::string config_file)
     if(fh == NULL){
         ROS_WARN("config_file dosen't exist; wrong config_file path");
         // ROS_BREAK();
-        return;          
+        exit(1);
     }
     fclose(fh);
 
@@ -85,6 +85,7 @@ void readParameters(std::string config_file)
     if(!fsSettings.isOpened())
     {
         std::cerr << "ERROR: Wrong path to settings" << std::endl;
+        exit(1);
     }
 
     fsSettings["image0_topic"] >> IMAGE0_TOPIC;
