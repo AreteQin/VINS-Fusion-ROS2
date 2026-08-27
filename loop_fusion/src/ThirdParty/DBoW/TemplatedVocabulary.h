@@ -1513,6 +1513,9 @@ void TemplatedVocabulary<TDescriptor,F>::loadBin(const std::string &filename) {
   m_nodes.clear();
   //printf("loop load bin\n");
   std::ifstream ifStream(filename);
+  if (!ifStream.is_open()) {
+    throw std::runtime_error("ERROR: Vocabulary file not found: " + filename);
+  }
   VINSLoop::Vocabulary voc;
   voc.deserialize(ifStream);
   ifStream.close();

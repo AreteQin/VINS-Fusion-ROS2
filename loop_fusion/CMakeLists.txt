@@ -55,6 +55,12 @@ install(
   DESTINATION lib/${PROJECT_NAME}
 )
 
+# Install support_files
+install(
+  DIRECTORY ../support_files
+  DESTINATION share/${PROJECT_NAME}/
+)
+
 
 
 #install(TARGETS
